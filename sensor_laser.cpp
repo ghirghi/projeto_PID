@@ -5,7 +5,7 @@
 /* ----------------- Hardware ----------------- */
 const int servoPin = 9;
 
-const int potSetpoint = A4;
+const int potSetpoint = A3;
 const int potKp       = A0;
 const int potKi       = A1;
 const int potKd       = A2;
@@ -18,7 +18,7 @@ int servoAngle = 90;
 /* ----------------- PID ----------------- */
 double Kp = 2.0, Ki = 0.3, Kd = 0.2;
 double setpoint_cm = 40.0;
-double input_cm = 0.0;
+double input_cm = A4;
 double output_control = 0.0;
 
 double error = 0.0, prevError = 0.0;
@@ -114,8 +114,11 @@ void applyServo() {
 // 5. Serial Plotter logging
 void logData() {
   Serial.print(setpoint_cm); Serial.print(" ");
-  Serial.print(input_cm);    Serial.print(" ");
+     Serial.print(" ");
   Serial.print(servoAngle);  Serial.print(" ");
+  Serial.print("potKp");Serial.print(potKp);  Serial.print(" ");
+  Serial.print("potKi");Serial.print(potKi);  Serial.print(" ");
+  Serial.print("potKd");Serial.print(potKd);  Serial.print(" ");
   Serial.println(output_control);
 }
 
